@@ -1,7 +1,7 @@
 resource "aws_security_group" "edwynow_ha_sg" {
   name        = "edwynow-ha-sg"
   description = "Security group for edwynow HA instances"
-  vpc_id      = "vpc-0c6f63d6205bb69b8"
+  vpc_id      = var.vpc_id
 }
 
 resource "aws_security_group_rule" "allow_ssh" {

@@ -26,3 +26,9 @@ variable "subnet_ids" {
   type        = list(string)
   default     = ["subnet-053d5d901b8ede290", "subnet-044367c41a906ef20", "subnet-06b6ea903e5a1feab"]
 }
+
+variable "vpc_id" {
+  description = "vpc id"
+  type        = string
+  default     = "vpc-0c6f63d6205bb69b8"
+}
