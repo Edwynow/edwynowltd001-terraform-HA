@@ -42,3 +42,15 @@ resource "aws_lb_listener" "http" {
     target_group_arn = aws_lb_target_group.edwynowltd_app_tg.arn
   }
 }
+
+#create listener on port 443 with forward action
+resource "aws_lb_listener" "edwynowltd_app_listener" {
+  default_action {
+    type             = "forward"
+    target_group_arn = aws_lb_target_group.edwynowltd_app_tg.arn
+  }
+  load_balancer_arn = aws_lb.edwynowltd_app_lb.arn
+  port              = 443
+  protocol          = "HTTPS"
+  certificate_arn = aws_acm_certificate.edwynowltd_app_acm_cert.arn
+}
